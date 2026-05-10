@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Top Manager Dashboard{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="mb-4">
+    <p class="text-gold fw-semibold mb-1 small text-uppercase letter-spacing">Executive Panel</p>
+    <h2 class="fw-bold mb-0">Top Manager Dashboard</h2>
+    <p class="text-muted">Welcome, {{ current_user.full_name }}</p>
+  </div>
+
+  <!-- KPI Stats -->
+  <div class="row g-4 mb-5">
+    <div class="col-sm-6 col-lg-3">
+      <div class="stat-card border-gold">
+        <div class="stat-card-icon text-gold"><i class="bi bi-car-front"></i></div>
+        <h3 class="fw-bold text-gold mb-0">{{ stats.total_cars }}</h3>
+        <p class="text-muted small mb-0">Total Vehicles</p>
+        <p class="text-muted x-small mt-1">{{ stats.available_cars }} available</p>
+      </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+      <div class="stat-card border-info">
+        <div class="stat-card-icon text-info"><i class="bi bi-journal-check"></i></div>
+        <h3 class="fw-bold mb-0">{{ stats.total_bookings }}</h3>
+        <p class="text-muted small mb-0">Total Bookings</p>
+        <p class="text-warning x-small mt-1">{{ stats.pending_bookings }} pending</p>
+      </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+      <div class="stat-card border-success">
+        <div class="stat-card-icon text-success"><i class="bi bi-currency-dollar"></i></div>
+        <h3 class="fw-bold text-success mb-0">${{ "{:,.0f}".format(stats.total_revenue) }}</h3>
+        <p class="text-muted small mb-0">Revenue (approved)</p>
+      </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+      <div class="stat-card border-secondary">
+        <div class="stat-card-icon text-secondary"><i class="bi bi-people"></i></div>
+        <h3 class="fw-bold mb-0">{{ stats.total_users }}</h3>
+        <p class="text-muted small mb-0">Registered Customers</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Actions -->
+  <h5 class="fw-bold mb-3">Quick Actions</h5>
+  <div class="row g-3 mb-5">
+    <div class="col-md-3 col-6">
+      <a href="{{ url_for('add_car') }}" class="quick-action-card text-center d-block">
+        <i class="bi bi-plus-circle fs-2 text-gold mb-2 d-block"></i>
+        <span class="fw-semibold">Add Vehicle</span>
+      </a>
+    </div>
+    <div class="col-md-3 col-6">
+      <a href="{{ url_for('top_manager_cars') }}" class="quick-action-card text-center d-block">
+        <i class="bi bi-car-front fs-2 text-info mb-2 d-block"></i>
+        <span class="fw-semibold">Manage Fleet</span>
+      </a>
+    </div>
+    <div class="col-md-3 col-6">
+      <a href="{{ url_for('manager_bookings') }}" class="quick-action-card text-center d-block">
+        <i class="bi bi-journal-check fs-2 text-success mb-2 d-block"></i>
+        <span class="fw-semibold">All Bookings</span>
+      </a>
+    </div>
+    <div class="col-md-3 col-6">
+      <a href="{{ url_for('reports') }}" class="quick-action-card text-center d-block">
+        <i class="bi bi-graph-up fs-2 text-warning mb-2 d-block"></i>
+        <span class="fw-semibold">Reports</span>
+      </a>
+    </div>
+  </div>
+</div>
+{% endblock %}

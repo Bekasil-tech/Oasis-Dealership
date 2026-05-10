@@ -1,0 +1,174 @@
+{% extends "base.html" %}
+{% block title %}Add Vehicle{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <nav aria-label="breadcrumb" class="mb-4">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="{{ url_for('top_manager_cars') }}" class="text-gold">Inventory</a></li>
+      <li class="breadcrumb-item active">Add Vehicle</li>
+    </ol>
+  </nav>
+
+  <div class="row justify-content-center">
+    <div class="col-lg-9">
+      <div class="auth-card">
+        <div class="mb-4">
+          <p class="text-gold fw-semibold mb-1 small text-uppercase letter-spacing">Inventory Management</p>
+          <h3 class="fw-bold mb-0">Add New Vehicle</h3>
+        </div>
+
+        <form method="POST" action="{{ url_for('add_car') }}">
+          <!-- Basic Info -->
+          <h6 class="text-uppercase text-muted fw-bold mb-3 small letter-spacing">Basic Information</h6>
+          <div class="row g-3 mb-4">
+            <div class="col-md-4">
+              <label class="form-label text-muted small">Make *</label>
+              <input type="text" name="make" class="form-control bg-dark border-secondary text-white"
+                     placeholder="BMW" required />
+            </div>
+            <div class="col-md-4">
+              <label class="form-label text-muted small">Model *</label>
+              <input type="text" name="model" class="form-control bg-dark border-secondary text-white"
+                     placeholder="M5" required />
+            </div>
+            <div class="col-md-4">
+              <label class="form-label text-muted small">Year *</label>
+              <input type="number" name="year" min="1990" max="2030"
+                     class="form-control bg-dark border-secondary text-white"
+                     placeholder="2024" required />
+            </div>
+            <div class="col-md-4">
+              <label class="form-label text-muted small">Category *</label>
+              <select name="category" class="form-select bg-dark border-secondary text-white" required>
+                <option value="">Select category</option>
+                {% for cat in ['Sedan','SUV','Coupe','Convertible','Electric','Truck','Van'] %}
+                <option value="{{ cat }}">{{ cat }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label text-muted small">Color *</label>
+              <input type="text" name="color" class="form-control bg-dark border-secondary text-white"
+                     placeholder="Midnight Black" required />
+            </div>
+            <div class="col-md-4">
+              <label class="form-label text-muted small">Stock *</label>
+              <input type="number" name="stock" min="0"
+                     class="form-control bg-dark border-secondary text-white"
+                     value="1" required />
+            </div>
+          </div>
+
+          <!-- Pricing -->
+          <h6 class="text-uppercase text-muted fw-bold mb-3 small letter-spacing">Pricing</h6>
+          <div class="row g-3 mb-4">
+            <div class="col-md-6">
+              <label class="form-label text-muted small">Sale Price ($) *</label>
+              <input type="number" name="sale_price" min="0" step="100"
+                     class="form-control bg-dark border-secondary text-white"
+                     placeholder="85000" required />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label text-muted small">Base Rental Price ($/day) *</label>
+              <input type="number" name="rental_price_base" min="0" step="5"
+                     class="form-control bg-dark border-secondary text-white"
+                     placeholder="250" required />
+            </div>
+          </div>
+
+          <!-- Specs -->
+          <h6 class="text-uppercase text-muted fw-bold mb-3 small letter-spacing">Specifications</h6>
+          <div class="row g-3 mb-4">
+            <div class="col-md-6">
+              <label class="form-label text-muted small">Engine *</label>
+              <input type="text" name="engine" class="form-control bg-dark border-secondary text-white"
+                     placeholder="3.0L Turbo I6" required />
+            </div>
+            <div class="col-md-3">
+              <label class="form-label text-muted small">Horsepower *</label>
+              <input type="number" name="horsepower" min="0"
+                     class="form-control bg-dark border-secondary text-white"
+                     placeholder="500" required />
+            </div>
+            <div class="col-md-3">
+              <label class="form-label text-muted small">Torque (Nm)</label>
+              <input type="number" name="torque" min="0"
+                     class="form-control bg-dark border-secondary text-white"
+                     placeholder="650" />
+            </div>
+            <div class="col-md-4">
+              <label class="form-label text-muted small">Fuel Type *</label>
+              <select name="fuel_type" class="form-select bg-dark border-secondary text-white" required>
+                <option value="">Select</option>
+                {% for f in ['Gasoline','Diesel','Electric','Hybrid','Plug-in Hybrid'] %}
+                <option value="{{ f }}">{{ f }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label text-muted small">Fuel Consumption (L/100km)</label>
+              <input type="number" name="fuel_consumption" min="0" step="0.1"
+                     class="form-control bg-dark border-secondary text-white"
+                     placeholder="9.5" />
+            </div>
+            <div class="col-md-4">
+              <label class="form-label text-muted small">Transmission *</label>
+              <select name="transmission" class="form-select bg-dark border-secondary text-white" required>
+                <option value="">Select</option>
+                {% for t in ['Automatic','Manual','PDK','Dual-Clutch','Single-Speed','CVT'] %}
+                <option value="{{ t }}">{{ t }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label text-muted small">Drivetrain</label>
+              <select name="drivetrain" class="form-select bg-dark border-secondary text-white">
+                <option value="">Select</option>
+                {% for d in ['FWD','RWD','AWD','4WD'] %}
+                <option value="{{ d }}">{{ d }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label text-muted small">Seats *</label>
+              <input type="number" name="seats" min="1" max="12"
+                     class="form-control bg-dark border-secondary text-white"
+                     placeholder="5" required />
+            </div>
+            <div class="col-md-4">
+              <label class="form-label text-muted small">Mileage (km)</label>
+              <input type="number" name="mileage" min="0"
+                     class="form-control bg-dark border-secondary text-white"
+                     value="0" placeholder="0" />
+            </div>
+          </div>
+
+          <!-- Media & Description -->
+          <h6 class="text-uppercase text-muted fw-bold mb-3 small letter-spacing">Media & Description</h6>
+          <div class="row g-3 mb-4">
+            <div class="col-12">
+              <label class="form-label text-muted small">Image URL</label>
+              <input type="url" name="image_url" class="form-control bg-dark border-secondary text-white"
+                     placeholder="https://images.unsplash.com/..." />
+            </div>
+            <div class="col-12">
+              <label class="form-label text-muted small">Description</label>
+              <textarea name="description" rows="4"
+                        class="form-control bg-dark border-secondary text-white"
+                        placeholder="Describe the vehicle highlights..."></textarea>
+            </div>
+          </div>
+
+          <div class="d-flex gap-3">
+            <button type="submit" class="btn btn-gold px-4">
+              <i class="bi bi-plus-lg me-1"></i>Add to Inventory
+            </button>
+            <a href="{{ url_for('top_manager_cars') }}" class="btn btn-outline-secondary">Cancel</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

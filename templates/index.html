@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+
+{% block content %}
+
+<!-- ===== HERO ===== -->
+<section class="hero-section position-relative overflow-hidden">
+  <div class="hero-overlay"></div>
+  <div class="hero-bg"></div>
+  <div class="container position-relative py-5" style="z-index:2;">
+    <div class="row min-vh-75 align-items-center py-5">
+      <div class="col-lg-7">
+        <span class="badge bg-gold text-dark mb-3 px-3 py-2 fs-6 fw-semibold letter-spacing">
+          <i class="bi bi-diamond-fill me-2"></i>Premium Dealership
+        </span>
+        <h1 class="display-3 fw-bold text-white mb-4 lh-1">
+          Drive the<br>
+          <span class="text-gradient">Extraordinary</span>
+        </h1>
+        <p class="lead text-white-50 mb-4" style="max-width:520px;">
+          Curated collection of the world's finest automobiles.
+          Purchase or rent — delivered to your expectations.
+        </p>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="{{ url_for('cars') }}" class="btn btn-gold btn-lg px-4">
+            <i class="bi bi-car-front me-2"></i>Browse Fleet
+          </a>
+          {% if not current_user.is_authenticated %}
+          <a href="{{ url_for('register') }}" class="btn btn-outline-light btn-lg px-4">
+            Get Started
+          </a>
+          {% endif %}
+        </div>
+
+        <!-- Stats -->
+        <div class="d-flex flex-wrap gap-4 mt-5">
+          <div class="stat-pill">
+            <span class="stat-number">{{ stats.total_cars }}+</span>
+            <span class="stat-label">Vehicles</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-number">{{ stats.total_bookings }}+</span>
+            <span class="stat-label">Bookings</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-number">{{ stats.categories }}</span>
+            <span class="stat-label">Categories</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FEATURES ===== -->
+<section class="py-5 features-section">
+  <div class="container py-3">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="feature-card h-100">
+          <div class="feature-icon"><i class="bi bi-shield-check"></i></div>
+          <h5 class="fw-bold mt-3 mb-2">Verified Fleet</h5>
+          <p class="text-muted small mb-0">Every vehicle undergoes a 200-point inspection before joining our showroom.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-card h-100">
+          <div class="feature-icon"><i class="bi bi-graph-up-arrow"></i></div>
+          <h5 class="fw-bold mt-3 mb-2">Dynamic Rental Pricing</h5>
+          <p class="text-muted small mb-0">Our AI-driven demand system ensures fair, market-responsive rental rates in real time.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-card h-100">
+          <div class="feature-icon"><i class="bi bi-calendar2-check"></i></div>
+          <h5 class="fw-bold mt-3 mb-2">Seamless Booking</h5>
+          <p class="text-muted small mb-0">Schedule test drives and rentals online — confirmed within 24 hours by our team.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FEATURED CARS ===== -->
+<section class="py-5">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-end mb-4">
+      <div>
+        <p class="text-gold fw-semibold mb-1 small text-uppercase letter-spacing">Most Sought-After</p>
+        <h2 class="fw-bold mb-0">Featured Vehicles</h2>
+      </div>
+      <a href="{{ url_for('cars') }}" class="btn btn-outline-secondary">
+        View All <i class="bi bi-arrow-right ms-1"></i>
+      </a>
+    </div>
+    <div class="row g-4">
+      {% for car in featured %}
+      <div class="col-sm-6 col-lg-4">
+        <div class="car-card h-100">
+          <div class="car-card-img-wrap">
+            <img src="{{ car.image_url or 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600&q=70' }}"
+                 alt="{{ car.display_name }}" class="car-card-img"
+                 onerror="this.src='https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600&q=70'" />
+            <span class="car-badge-category">{{ car.category }}</span>
+            {% if car.demand_surcharge_pct > 0 %}
+            <span class="car-badge-demand bg-{{ car.demand_badge_class }}">
+              <i class="bi bi-fire me-1"></i>{{ car.demand_level }} Demand
+            </span>
+            {% endif %}
+          </div>
+          <div class="car-card-body">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <div>
+                <p class="text-muted small mb-0">{{ car.make }}</p>
+                <h5 class="fw-bold mb-0">{{ car.model }} <span class="text-muted fw-normal fs-6">{{ car.year }}</span></h5>
+              </div>
+              <span class="badge bg-secondary">{{ car.transmission }}</span>
+            </div>
+            <div class="car-specs-mini d-flex gap-3 my-3">
+              <span><i class="bi bi-lightning-charge me-1 text-gold"></i>{{ car.horsepower }} hp</span>
+              <span><i class="bi bi-people me-1 text-gold"></i>{{ car.seats }} seats</span>
+              <span><i class="bi bi-fuel-pump me-1 text-gold"></i>{{ car.fuel_type }}</span>
+            </div>
+            <div class="d-flex justify-content-between align-items-center border-top border-secondary pt-3">
+              <div>
+                <p class="text-muted small mb-0">From</p>
+                <p class="text-gold fw-bold fs-5 mb-0">${{ "{:,.0f}".format(car.sale_price) }}</p>
+              </div>
+              <a href="{{ url_for('car_detail', car_id=car.id) }}" class="btn btn-sm btn-gold">
+                View Details
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA ===== -->
+{% if not current_user.is_authenticated %}
+<section class="py-5 cta-section">
+  <div class="container text-center py-4">
+    <h2 class="fw-bold mb-3">Ready to Find Your Dream Car?</h2>
+    <p class="text-muted mb-4">Create a free account to save vehicles, compare models, and book test drives.</p>
+    <a href="{{ url_for('register') }}" class="btn btn-gold btn-lg px-5">
+      <i class="bi bi-person-plus me-2"></i>Create Account — It's Free
+    </a>
+  </div>
+</section>
+{% endif %}
+
+{% endblock %}

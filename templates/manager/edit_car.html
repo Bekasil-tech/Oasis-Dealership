@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% block title %}Edit {{ car.display_name }}{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <nav aria-label="breadcrumb" class="mb-4">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="{{ url_for('manager_cars') }}" class="text-gold">Inventory</a></li>
+      <li class="breadcrumb-item active">Edit {{ car.display_name }}</li>
+    </ol>
+  </nav>
+
+  <div class="row g-5">
+    <div class="col-lg-8">
+      <div class="auth-card">
+        <h4 class="fw-bold mb-1">Edit Vehicle</h4>
+        <p class="text-muted mb-4">{{ car.display_name }}</p>
+
+        <form method="POST" action="{{ url_for('edit_car', car_id=car.id) }}">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label text-muted small">Sale Price ($)</label>
+              <input type="number" name="sale_price" step="100" min="0"
+                     class="form-control bg-dark border-secondary text-white"
+                     value="{{ car.sale_price }}" required />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label text-muted small">Base Rental Price ($/day)</label>
+              <input type="number" name="rental_price_base" step="5" min="0"
+                     class="form-control bg-dark border-secondary text-white"
+                     value="{{ car.rental_price_base }}" required />
+            </div>
+            <div class="col-md-4">
+              <label class="form-label text-muted small">Stock Quantity</label>
+              <input type="number" name="stock" min="0"
+                     class="form-control bg-dark border-secondary text-white"
+                     value="{{ car.stock }}" required />
+            </div>
+            <div class="col-md-8">
+              <label class="form-label text-muted small">Color</label>
+              <input type="text" name="color"
+                     class="form-control bg-dark border-secondary text-white"
+                     value="{{ car.color }}" required />
+            </div>
+            <div class="col-12">
+              <label class="form-label text-muted small">Image URL</label>
+              <input type="url" name="image_url"
+                     class="form-control bg-dark border-secondary text-white"
+                     value="{{ car.image_url or '' }}" placeholder="https://..." />
+            </div>
+            <div class="col-12">
+              <label class="form-label text-muted small">Description</label>
+              <textarea name="description" rows="4"
+                        class="form-control bg-dark border-secondary text-white">{{ car.description or '' }}</textarea>
+            </div>
+            <div class="col-12">
+              <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" name="is_available" id="isAvailable"
+                       {{ 'checked' if car.is_available }} />
+                <label class="form-check-label" for="isAvailable">Available for booking</label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Demand Info -->
+          <div class="pricing-card mt-4">
+            <p class="text-muted small mb-2">Current Demand Pricing Preview</p>
+            <div class="d-flex justify-content-between align-items-center">
+              <span>Views: <strong>{{ car.views }}</strong></span>
+              <span class="badge bg-{{ car.demand_badge_class }}">{{ car.demand_level }} Demand</span>
+            </div>
+            <div class="d-flex justify-content-between align-items-center mt-2">
+              <span class="text-muted small">Dynamic Rental Price</span>
+              <span class="text-gold fw-bold">${{ "{:.0f}".format(car.dynamic_rental_price) }}/day
+                {% if car.demand_surcharge_pct > 0 %}
+                <span class="badge bg-{{ car.demand_badge_class }} ms-1">+{{ car.demand_surcharge_pct }}%</span>
+                {% endif %}
+              </span>
+            </div>
+          </div>
+
+          <div class="d-flex gap-3 mt-4">
+            <button type="submit" class="btn btn-gold px-4">
+              <i class="bi bi-check-lg me-1"></i>Save Changes
+            </button>
+            <a href="{{ url_for('manager_cars') }}" class="btn btn-outline-secondary">Cancel</a>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="col-lg-4">
+      <div class="car-card">
+        <div class="car-card-img-wrap">
+          <img src="{{ car.image_url or 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=400&q=70' }}"
+               alt="{{ car.display_name }}" class="car-card-img"
+               onerror="this.src='https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=400&q=70'" />
+        </div>
+        <div class="car-card-body">
+          <h6 class="fw-bold">{{ car.display_name }}</h6>
+          <div class="text-muted small">
+            <p class="mb-1"><i class="bi bi-lightning-charge text-gold me-1"></i>{{ car.horsepower }} hp</p>
+            <p class="mb-1"><i class="bi bi-gear text-gold me-1"></i>{{ car.transmission }}</p>
+            <p class="mb-0"><i class="bi bi-fuel-pump text-gold me-1"></i>{{ car.engine }}</p>
+          </div>
+          <hr class="border-secondary" />
+          <p class="text-muted x-small mb-0">Total Bookings:
+            <strong>{{ car.bookings.count() }}</strong>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
