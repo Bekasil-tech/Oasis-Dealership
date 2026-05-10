@@ -308,6 +308,48 @@ a:hover { color: var(--gold-light); }
   font-weight: 600;
 }
 
+/* Persistent wishlist button (always visible) */
+.wishlist-btn-wrap {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 3;
+}
+
+.wishlist-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(0,0,0,0.55);
+  backdrop-filter: blur(4px);
+  color: #bbb;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, transform 0.15s;
+  padding: 0;
+}
+
+.wishlist-btn:hover {
+  background: rgba(201, 68, 68, 0.85);
+  color: #fff;
+  transform: scale(1.12);
+}
+
+.wishlist-btn--active {
+  background: rgba(200, 50, 50, 0.85);
+  color: #ff6b6b !important;
+}
+
+.wishlist-btn--active:hover {
+  background: rgba(180, 40, 40, 0.9);
+  color: #ff4444 !important;
+}
+
+/* Compare button (hover overlay) */
 .car-card-actions {
   position: absolute;
   bottom: 10px;

@@ -171,7 +171,7 @@ def login():
     return render_template('auth/login.html')
 
 
-@app.route('/logout')
+@app.route('/logout', methods=['GET', 'POST'])
 @login_required
 def logout():
     logout_user()

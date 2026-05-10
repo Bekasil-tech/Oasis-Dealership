@@ -123,28 +123,31 @@
               </span>
               {% endif %}
 
-              <!-- Quick actions overlay -->
-              <div class="car-card-actions">
-                {% if current_user.is_authenticated and current_user.is_customer() %}
-                  {% if car.id in wishlist_ids %}
-                  <form method="POST" action="{{ url_for('wishlist_remove', car_id=car.id) }}" class="d-inline">
-                    <button class="btn btn-sm btn-danger rounded-circle p-1" title="Remove from wishlist">
-                      <i class="bi bi-heart-fill"></i>
-                    </button>
-                  </form>
-                  {% else %}
-                  <form method="POST" action="{{ url_for('wishlist_add', car_id=car.id) }}" class="d-inline">
-                    <button class="btn btn-sm btn-outline-light rounded-circle p-1" title="Add to wishlist">
-                      <i class="bi bi-heart"></i>
-                    </button>
-                  </form>
-                  {% endif %}
+              <!-- Persistent wishlist heart (always visible for customers) -->
+              {% if current_user.is_authenticated and current_user.is_customer() %}
+              <div class="wishlist-btn-wrap">
+                {% if car.id in wishlist_ids %}
+                <form method="POST" action="{{ url_for('wishlist_remove', car_id=car.id) }}">
+                  <button class="wishlist-btn wishlist-btn--active" title="Remove from wishlist">
+                    <i class="bi bi-heart-fill"></i>
+                  </button>
+                </form>
+                {% else %}
+                <form method="POST" action="{{ url_for('wishlist_add', car_id=car.id) }}">
+                  <button class="wishlist-btn" title="Add to wishlist">
+                    <i class="bi bi-heart"></i>
+                  </button>
+                </form>
                 {% endif %}
+              </div>
+              {% endif %}
 
+              <!-- Compare button (hover overlay) -->
+              <div class="car-card-actions">
                 {% if car.id not in compare_ids %}
                 <form method="POST" action="{{ url_for('compare_add', car_id=car.id) }}" class="d-inline">
                   <button class="btn btn-sm btn-outline-warning rounded-circle p-1" title="Add to comparison"
-                          {{ 'disabled' if compare_ids|length >= 2 and car.id not in compare_ids }}>
+                          {{ 'disabled' if compare_ids|length >= 2 }}>
                     <i class="bi bi-bar-chart-steps"></i>
                   </button>
                 </form>
