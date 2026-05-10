@@ -30,7 +30,7 @@ Oasis-Dealership/
 ├── config.py           # Configuration (pricing thresholds, DB URI, etc.)
 ├── init_db.py          # DB init (safe: creates only if missing) + seed data
 ├── requirements.txt
-├── oasis.db            # SQLite database (generated on first launch)
+├── oasis.db            # SQLite database (generated after init)
 ├── static/
 │   ├── css/style.css   # Premium dark theme
 │   └── js/main.js
@@ -96,7 +96,7 @@ python init_db.py --reset
 ### Manager
 - Dashboard with KPI stats (pending / approved / total bookings)
 - View and filter all bookings by status
-- **Approve** or **Reject** pending bookings (stock decrements on rental approval only)
+- **Approve** or **Reject** pending bookings (stock decrements on approval)
 - View inventory with demand level and dynamic pricing
 - Edit car details: price, stock, color, availability, description
 

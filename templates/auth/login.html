@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper d-flex align-items-center justify-content-center py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-5 col-lg-4">
+        <div class="auth-card">
+          <div class="text-center mb-4">
+            <span class="brand-icon fs-1"><i class="bi bi-diamond-fill text-gold"></i></span>
+            <h3 class="fw-bold mt-2 mb-1">Welcome Back</h3>
+            <p class="text-muted small">Sign in to your Oasis account</p>
+          </div>
+
+          <form method="POST" action="{{ url_for('login') }}">
+            <div class="mb-3">
+              <label class="form-label text-muted small">Username</label>
+              <div class="input-group">
+                <span class="input-group-text bg-dark border-secondary">
+                  <i class="bi bi-person text-muted"></i>
+                </span>
+                <input type="text" name="username" class="form-control bg-dark border-secondary text-white"
+                       placeholder="Enter username" required autofocus />
+              </div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label text-muted small">Password</label>
+              <div class="input-group">
+                <span class="input-group-text bg-dark border-secondary">
+                  <i class="bi bi-lock text-muted"></i>
+                </span>
+                <input type="password" name="password" id="passwordInput"
+                       class="form-control bg-dark border-secondary text-white"
+                       placeholder="Enter password" required />
+                <button class="btn btn-outline-secondary" type="button" onclick="togglePassword()">
+                  <i class="bi bi-eye" id="eyeIcon"></i>
+                </button>
+              </div>
+            </div>
+            <div class="form-check mb-4">
+              <input class="form-check-input" type="checkbox" name="remember" id="remember" />
+              <label class="form-check-label text-muted small" for="remember">Remember me for 24 hours</label>
+            </div>
+            <button type="submit" class="btn btn-gold w-100 py-2 fw-semibold">
+              <i class="bi bi-box-arrow-in-right me-2"></i>Sign In
+            </button>
+          </form>
+
+          <hr class="border-secondary my-4" />
+
+          <!-- Demo Credentials -->
+          <div class="demo-creds p-3 rounded">
+            <p class="text-muted small mb-2 fw-semibold">Demo Accounts:</p>
+            <div class="d-flex flex-column gap-1">
+              <button class="btn btn-outline-secondary btn-sm text-start" onclick="fillCreds('admin','admin123')">
+                <span class="badge bg-warning text-dark me-2">Top Manager</span>admin / admin123
+              </button>
+              <button class="btn btn-outline-secondary btn-sm text-start" onclick="fillCreds('manager','manager123')">
+                <span class="badge bg-info text-dark me-2">Manager</span>manager / manager123
+              </button>
+              <button class="btn btn-outline-secondary btn-sm text-start" onclick="fillCreds('john_doe','customer123')">
+                <span class="badge bg-success me-2">Customer</span>john_doe / customer123
+              </button>
+            </div>
+          </div>
+
+          <p class="text-center text-muted small mt-4 mb-0">
+            Don't have an account?
+            <a href="{{ url_for('register') }}" class="text-gold">Create one</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function togglePassword() {
+  const input = document.getElementById('passwordInput');
+  const icon = document.getElementById('eyeIcon');
+  if (input.type === 'password') {
+    input.type = 'text';
+    icon.classList.replace('bi-eye', 'bi-eye-slash');
+  } else {
+    input.type = 'password';
+    icon.classList.replace('bi-eye-slash', 'bi-eye');
+  }
+}
+function fillCreds(user, pass) {
+  document.querySelector('[name=username]').value = user;
+  document.querySelector('[name=password]').value = pass;
+}
+</script>
+{% endblock %}
