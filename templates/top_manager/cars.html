@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}Inventory Management{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <p class="text-gold fw-semibold mb-1 small text-uppercase letter-spacing">Top Manager</p>
+      <h2 class="fw-bold mb-0">Full Inventory
+        <span class="badge bg-secondary fs-6 ms-2">{{ cars|length }}</span>
+      </h2>
+    </div>
+    <a href="{{ url_for('add_car') }}" class="btn btn-gold">
+      <i class="bi bi-plus-lg me-1"></i>Add Vehicle
+    </a>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-dark table-hover align-middle">
+      <thead>
+        <tr>
+          <th>Vehicle</th><th>Category</th><th>Sale Price</th><th>Rental/Day</th>
+          <th>Stock</th><th>Demand</th><th>Bookings</th><th>Status</th><th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for car in cars %}
+        <tr>
+          <td>
+            <div class="d-flex align-items-center gap-3">
+              <img src="{{ car.image_url or 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=100&q=60' }}"
+                   alt="{{ car.display_name }}" class="rounded" style="width:64px;height:40px;object-fit:cover;"
+                   onerror="this.src='https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=100&q=60'" />
+              <div>
+                <div class="fw-semibold">{{ car.make }} {{ car.model }}</div>
+                <div class="text-muted x-small">{{ car.year }} · {{ car.horsepower }} hp</div>
+              </div>
+            </div>
+          </td>
+          <td><span class="badge bg-secondary">{{ car.category }}</span></td>
+          <td class="text-gold fw-semibold">${{ "{:,.0f}".format(car.sale_price) }}</td>
+          <td>${{ "{:.0f}".format(car.dynamic_rental_price) }}
+            {% if car.demand_surcharge_pct > 0 %}
+            <span class="badge bg-{{ car.demand_badge_class }} ms-1">+{{ car.demand_surcharge_pct }}%</span>
+            {% endif %}
+          </td>
+          <td>
+            {% if car.stock > 3 %}<span class="text-success fw-bold">{{ car.stock }}</span>
+            {% elif car.stock > 0 %}<span class="text-warning fw-bold">{{ car.stock }}</span>
+            {% else %}<span class="text-danger fw-bold">0</span>{% endif %}
+          </td>
+          <td>
+            <span class="badge bg-{{ car.demand_badge_class }}">{{ car.demand_level }}</span>
+            <div class="text-muted x-small">{{ car.views }} views</div>
+          </td>
+          <td class="text-muted">{{ car.bookings.count() }}</td>
+          <td>
+            <span class="badge bg-{{ 'success' if car.is_available else 'danger' }}">
+              {{ 'Available' if car.is_available else 'Disabled' }}
+            </span>
+          </td>
+          <td>
+            <div class="d-flex gap-1">
+              <a href="{{ url_for('edit_car', car_id=car.id) }}" class="btn btn-sm btn-outline-secondary" title="Edit">
+                <i class="bi bi-pencil"></i>
+              </a>
+              <a href="{{ url_for('car_detail', car_id=car.id) }}" class="btn btn-sm btn-outline-secondary" title="View">
+                <i class="bi bi-eye"></i>
+              </a>
+              <form method="POST" action="{{ url_for('delete_car', car_id=car.id) }}"
+                    onsubmit="return confirm('Permanently delete {{ car.display_name }}? This will also delete all its bookings.')">
+                <button class="btn btn-sm btn-outline-danger" title="Delete">
+                  <i class="bi bi-trash"></i>
+                </button>
+              </form>
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
