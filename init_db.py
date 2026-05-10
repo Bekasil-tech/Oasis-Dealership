@@ -14,7 +14,7 @@ from datetime import date, timedelta
 
 # Realistic mixed fleet: budget → mid-range → premium → luxury
 CARS = [
-    # ── BUDGET ─────────────────────────────────────────
+    # ── BUDGET ────────────────────────────────────────────────
     {
         "make": "Toyota", "model": "Camry LE", "year": 2024,
         "category": "Sedan", "sale_price": 27_500,
@@ -79,8 +79,7 @@ CARS = [
         ),
         "image_url": "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=800&q=80",
     },
-
-    # ── MID-RANGE ─────────────────────────────────────────
+    # ── MID-RANGE ─────────────────────────────────────────────
     {
         "make": "Volkswagen", "model": "Golf GTI", "year": 2024,
         "category": "Coupe", "sale_price": 34_200,
@@ -145,8 +144,7 @@ CARS = [
         ),
         "image_url": "https://images.unsplash.com/photo-1555215695-3004980ad54e?w=800&q=80",
     },
-
-    # ── PREMIUM ─────────────────────────────────────────
+    # ── PREMIUM ───────────────────────────────────────────────
     {
         "make": "Audi", "model": "RS6 Avant", "year": 2024,
         "category": "Sedan", "sale_price": 118_000,
@@ -211,8 +209,7 @@ CARS = [
         ),
         "image_url": "https://images.unsplash.com/photo-1560958089-b8a1929cea89?w=800&q=80",
     },
-
-    # ── LUXURY ─────────────────────────────────────────
+    # ── LUXURY ────────────────────────────────────────────────
     {
         "make": "BMW", "model": "M5 Competition", "year": 2024,
         "category": "Sedan", "sale_price": 142_000,
@@ -265,8 +262,6 @@ CARS = [
 
 
 def _seed_data():
-    """Insert all demo users, cars, bookings and wishlists."""
-    # --- Users ---
     top_mgr = User(
         username='admin', email='admin@oasisdealership.com',
         role='top_manager', first_name='Alexander', last_name='Reed',
@@ -298,7 +293,6 @@ def _seed_data():
     db.session.add_all([top_mgr, mgr, c1, c2])
     db.session.flush()
 
-    # --- Cars ---
     car_objects = []
     for data in CARS:
         car = Car(**data)
@@ -306,7 +300,6 @@ def _seed_data():
         car_objects.append(car)
     db.session.flush()
 
-    # --- Bookings ---
     today = date.today()
     bookings = [
         Booking(
@@ -350,7 +343,6 @@ def _seed_data():
     ]
     db.session.add_all(bookings)
 
-    # --- Wishlists ---
     wishlists = [
         Wishlist(user_id=c1.id, car_id=car_objects[5].id),
         Wishlist(user_id=c1.id, car_id=car_objects[9].id),
@@ -363,10 +355,6 @@ def _seed_data():
     db.session.commit()
     print("✓ Database seeded successfully.")
     print(f"  {len(car_objects)} vehicles | 4 users | {len(bookings)} bookings\n")
-    _print_accounts()
-
-
-def _print_accounts():
     print("Demo accounts:")
     print("  Top Manager → username: admin       | password: admin123")
     print("  Manager     → username: manager     | password: manager123")
@@ -374,33 +362,19 @@ def _print_accounts():
     print("  Customer    → username: emily_clark | password: customer123")
 
 
-# ---------------------------------------------------------------------------
-# Public API
-# ---------------------------------------------------------------------------
-
 def init_if_needed():
-    """
-    Create tables if they don't exist, then seed demo data if the
-    users table is empty.  Safe to call on every app startup.
-    """
-    db.create_all()                          # no-op when tables already exist
+    db.create_all()
     if User.query.first() is None:
         print("  First run — seeding demo data...")
         _seed_data()
-    # else: DB already has data, leave it untouched
 
 
 def reset_db():
-    """Drop everything and re-seed. Destructive — use only when intended."""
     print("  Resetting database...")
     db.drop_all()
     db.create_all()
     _seed_data()
 
-
-# ---------------------------------------------------------------------------
-# CLI entry point
-# ---------------------------------------------------------------------------
 
 if __name__ == '__main__':
     with app.app_context():
